@@ -1,59 +1,125 @@
-import { useMemo, useState } from 'react'
+// frontend/src/pages/CatalogPage.jsx
+import { useEffect, useMemo, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import WordReveal from '../components/WordReveal'
 import ProductCard from '../components/ProductCard'
-import { products, categories, sortOptions } from '../data/products'
+import { categories, sortOptions } from '../data/products'
 
 export default function CatalogPage() {
   const { handleAddToCart } = useOutletContext() || {}
+
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('Semua Produk')
   const [sortBy, setSortBy] = useState('popular')
 
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // Mengambil data produk dari backend
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch('http://localhost:5263/api/products')
+
+        if (!response.ok) {
+          throw new Error('Gagal mengambil data produk dari server.')
+        }
+
+        const data = await response.json()
+        setProducts(data)
+      } catch (err) {
+        setError(err.message || 'Terjadi kesalahan saat mengambil produk.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
+
+  // Pencarian, kategori, dan pengurutan produk
   const filtered = useMemo(() => {
     let list = [...products]
+
     if (query.trim()) {
       const q = query.toLowerCase()
+
       list = list.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.farmer.toLowerCase().includes(q) ||
-          p.location.toLowerCase().includes(q),
+          p.name?.toLowerCase().includes(q) ||
+          p.description?.toLowerCase().includes(q) ||
+          p.farmer?.toLowerCase().includes(q) ||
+          p.location?.toLowerCase().includes(q),
       )
     }
+
     if (category !== 'Semua Produk') {
       list = list.filter((p) => p.category === category)
     }
+
     switch (sortBy) {
       case 'price-asc':
         list.sort((a, b) => a.price - b.price)
         break
+
       case 'price-desc':
         list.sort((a, b) => b.price - a.price)
         break
+
       case 'rating':
         list.sort((a, b) => b.rating - a.rating)
         break
+
       case 'newest':
         list.sort((a, b) => b.id - a.id)
         break
+
       default:
         list.sort((a, b) => b.reviews - a.reviews)
     }
+
     return list
-  }, [query, category, sortBy])
+  }, [products, query, category, sortBy])
+
+  // Tampilan ketika mengambil data
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-7xl px-5 py-16 text-center text-sm text-gray-500">
+        Memuat produk...
+      </div>
+    )
+  }
+
+  // Tampilan ketika terjadi error
+  if (error) {
+    return (
+      <div className="mx-auto max-w-7xl px-5 py-16 text-center">
+        <p className="text-sm text-red-500">{error}</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="mt-4 rounded-xl bg-[#14452B] px-5 py-2 text-sm font-semibold text-white"
+        >
+          Coba Lagi
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-16 pt-6 md:px-8 md:pt-8">
       <div className="max-w-2xl">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#28633d]">Katalog</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#28633d]">
+          Katalog
+        </p>
+
         <WordReveal
           text="Semua Produk Kopyor Pati"
           className="mt-2 text-3xl font-bold tracking-tight text-[#113B24] sm:text-4xl"
         />
+
         <p className="mt-3 text-sm text-gray-500">
           Segar, beku, olahan, dan bahan baku B2B — langsung dari petani mitra.
         </p>
@@ -68,12 +134,14 @@ export default function CatalogPage() {
       >
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari produk, petani, lokasi..."
             className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm outline-none ring-[#14452B]/20 focus:border-[#14452B] focus:ring-2"
           />
+
           {search && (
             <button
               type="button"
@@ -87,6 +155,7 @@ export default function CatalogPage() {
             </button>
           )}
         </div>
+
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
@@ -118,12 +187,18 @@ export default function CatalogPage() {
       </div>
 
       <p className="mt-6 text-xs text-gray-500">
-        Menampilkan <strong className="text-gray-800">{filtered.length}</strong> produk
+        Menampilkan{' '}
+        <strong className="text-gray-800">{filtered.length}</strong> produk
       </p>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((p, i) => (
-          <ProductCard key={p.id} product={p} index={i} onAddToCart={handleAddToCart} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            index={i}
+            onAddToCart={handleAddToCart}
+          />
         ))}
       </div>
 

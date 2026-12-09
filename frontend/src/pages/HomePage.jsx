@@ -1,3 +1,4 @@
+// frontend/src/pages/HomePage.jsx
 import { Link, useOutletContext } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
