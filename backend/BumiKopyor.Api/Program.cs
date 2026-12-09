@@ -1,33 +1,34 @@
+// backend/BumiKopyor.Api/Program.cs
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Services
 builder.Services.AddControllers();
-builder.Services.AddCors(Options =>
+
+builder.Services.AddCors(options =>
 {
-    Options.AddPolicy("Frontend", policy =>
+    options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173").
-        AllowAnyHeader().
-        AllowAnyOrigin();
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
     });
 });
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-
-// Configure the HTTP request pipeline.
+// HTTP pipeline
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-// app.UseHttpsRedirection();
 app.UseCors("Frontend");
+
 app.UseAuthorization();
 
 app.MapControllers();

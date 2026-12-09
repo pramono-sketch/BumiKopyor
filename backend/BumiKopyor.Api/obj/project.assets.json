@@ -89,11 +89,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\project_web\\Asp Net C#\\BumiKopyor\\backend\\BumiKopyor.Api\\BumiKopyor.Api.csproj",
+      "projectUniqueName": "C:\\project_web\\AspNet\\BumiKopyor\\backend\\BumiKopyor.Api\\BumiKopyor.Api.csproj",
       "projectName": "BumiKopyor.Api",
-      "projectPath": "C:\\project_web\\Asp Net C#\\BumiKopyor\\backend\\BumiKopyor.Api\\BumiKopyor.Api.csproj",
+      "projectPath": "C:\\project_web\\AspNet\\BumiKopyor\\backend\\BumiKopyor.Api\\BumiKopyor.Api.csproj",
       "packagesPath": "C:\\Users\\Hype AMD\\.nuget\\packages\\",
-      "outputPath": "C:\\project_web\\Asp Net C#\\BumiKopyor\\backend\\BumiKopyor.Api\\obj\\",
+      "outputPath": "C:\\project_web\\AspNet\\BumiKopyor\\backend\\BumiKopyor.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

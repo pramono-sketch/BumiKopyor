@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+MOvBxbOWPU=",
+  "dgSpecHash": "sLJ+Br9YAHM=",
   "success": true,
-  "projectFilePath": "C:\\project_web\\Asp Net C#\\BumiKopyor\\backend\\bumikopyor.api\\BumiKopyor.Api.csproj",
+  "projectFilePath": "C:\\project_web\\AspNet\\BumiKopyor\\backend\\BumiKopyor.Api\\BumiKopyor.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Hype AMD\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.15\\microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
     "C:\\Users\\Hype AMD\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512"
