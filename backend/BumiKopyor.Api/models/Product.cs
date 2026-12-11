@@ -1,4 +1,4 @@
-
+// backend/BumiKopyor.Api/models/Product.cs
 namespace BumiKopyor.Api.Models;
 
 public class Product
@@ -27,6 +27,9 @@ public class Product
     public bool Wishlist { get; set; }
     public string StockStatus { get; set; } = string.Empty;
     public string ImageLabel { get; set; } = string.Empty;
+
+    // Path gambar produk
+    public string Image { get; set; } = string.Empty;
 }
 
 public class ProductBadge
