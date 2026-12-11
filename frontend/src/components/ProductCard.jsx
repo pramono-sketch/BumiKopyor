@@ -1,3 +1,4 @@
+// frontend/src/components/ProductCard.jsx
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Star, ShoppingCart, MapPin } from 'lucide-react'
