@@ -1,9 +1,10 @@
-// backend/BumiKopyor.Api/models/Product.cs
+
 namespace BumiKopyor.Api.Models;
 
 public class Product
 {
     public int Id { get; set; }
+
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
 
@@ -16,6 +17,7 @@ public class Product
     public int Reviews { get; set; }
 
     public List<ProductBadge> Badges { get; set; } = [];
+
     public string Farmer { get; set; } = string.Empty;
     public string Location { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
