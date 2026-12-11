@@ -1,7 +1,15 @@
-.forest-cta {
-  background:
-    radial-gradient(ellipse at 92% 10%, rgb(64 113 73 / 35%), transparent 36%),
-    linear-gradient(120deg, #113b24, #14452b 65%, #1b5030);
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-float {
+  animation: hero-float 7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12,5 +20,9 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .hero-float {
+    animation: none;
   }
 }

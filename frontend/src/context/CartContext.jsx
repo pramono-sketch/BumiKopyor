@@ -5,6 +5,8 @@ const CartContext = createContext(null)
 export function CartProvider({ children }) {
   const [items, setItems] = useState([])
 
+  // BACKEND TODO:
+  // Persist cart mutations to the user/session cart and validate product availability, quantity, and prices server-side.
   const addToCart = useCallback((product, qty = 1) => {
     if (!product?.id) return
     setItems((prev) => {
@@ -22,6 +24,7 @@ export function CartProvider({ children }) {
           price: product.price,
           unit: product.unit,
           imageLabel: product.imageLabel || product.name,
+          image: product.image,
           farmer: product.farmer,
           quantity: qty,
         },
@@ -68,6 +71,7 @@ export function CartProvider({ children }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
   const ctx = useContext(CartContext)
   if (!ctx) throw new Error('useCart harus dipakai di dalam CartProvider')

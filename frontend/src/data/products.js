@@ -1,4 +1,5 @@
-// frontend/src/data/products.js
+// BACKEND TODO:
+// Fetch product details, live prices, inventory, ratings, seller data, and media from the catalog API; add server-side pagination and filtering.
 export const products = [
   {
     id: 1,
@@ -18,9 +19,9 @@ export const products = [
     location: 'Dukuhseti, Pati',
     category: 'Kelapa Kopyor Segar',
     tags: ['Grade A Super', 'Siap Kirim'],
-    wishlist: false,
     stockStatus: 'available',
     imageLabel: 'Kelapa Kopyor Segar Belah',
+    image: '/assets/kelapa-kopyor-segar.jpeg',
   },
   {
     id: 2,
@@ -40,9 +41,9 @@ export const products = [
     location: 'Tayu, Pati',
     category: 'Bahan Baku B2B',
     tags: ['Grade A Super', 'Siap Kirim'],
-    wishlist: false,
     stockStatus: 'available',
     imageLabel: 'Daging Kopyor Beku Vakum',
+    image: '/assets/daging-kopyor-vakum.jpeg',
   },
   {
     id: 3,
@@ -59,9 +60,9 @@ export const products = [
     location: 'Margoyoso, Pati',
     category: 'Olahan Dingin',
     tags: ['Siap Kirim'],
-    wishlist: false,
     stockStatus: 'available',
     imageLabel: 'Es Kopyor Sirup Cocopandan',
+    image: '/assets/es-kopyor-sirup.jpeg',
   },
   {
     id: 4,
@@ -81,9 +82,9 @@ export const products = [
     location: 'Gembong, Pati',
     category: 'Bahan Baku B2B',
     tags: ['Grade A Super'],
-    wishlist: false,
     stockStatus: 'available',
     imageLabel: 'VCO Extra Virgin 250ml',
+    image: '/assets/vco.jpeg',
   },
   {
     id: 5,
@@ -103,9 +104,9 @@ export const products = [
     location: 'Tayu, Pati',
     category: 'Kelapa Kopyor Segar',
     tags: ['Pre-Order'],
-    wishlist: false,
     stockStatus: 'preorder',
     imageLabel: 'Kelapa Kopyor Wulung Kulit Merah',
+    image: '/assets/kelapa-wulung-segar.jpeg',
   },
   {
     id: 6,
@@ -122,9 +123,9 @@ export const products = [
     location: 'Tayu, Pati',
     category: 'Bahan Baku B2B',
     tags: ['Siap Kirim'],
-    wishlist: false,
     stockStatus: 'available',
     imageLabel: 'Daging Kopyor Flakes',
+    image: '/assets/daging-kopyor-flakes-grade-b.jpeg',
   },
 ]
 

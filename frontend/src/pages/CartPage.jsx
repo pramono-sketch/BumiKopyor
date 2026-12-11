@@ -12,17 +12,13 @@ import {
   BadgeCheck,
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
-
-const formatPrice = (n) =>
-  new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(n)
+import formatCurrency from '../utils/formatCurrency'
 
 export default function CartPage() {
   const { items, cartCount, cartTotal, updateQuantity, removeFromCart, clearCart } = useCart()
 
+  // BACKEND TODO:
+  // Calculate shipping fees from the delivery address, product temperature requirements, and current carrier rates.
   const shippingEstimate = cartTotal > 0 ? 20000 : 0
   const discount = 0
   const grandTotal = cartTotal + shippingEstimate - discount
@@ -40,7 +36,7 @@ export default function CartPage() {
           </h1>
         </div>
         <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-400 sm:text-xs">
-          <span className="rounded-full bg-[#14452B] px-2.5 py-1 text-white">1. Keranjang</span>
+          <span className="rounded-full bg-[#795548] px-2.5 py-1 text-white">1. Keranjang</span>
           <span className="hidden sm:inline">→</span>
           <span className="rounded-full bg-gray-100 px-2.5 py-1">2. Checkout</span>
           <span className="hidden sm:inline">→</span>
@@ -63,7 +59,7 @@ export default function CartPage() {
         </div>
         <Link
           to="/produk"
-          className="shrink-0 text-[11px] font-semibold text-[#14452B] hover:underline sm:text-xs"
+          className="shrink-0 text-[11px] font-semibold text-[#795548] hover:underline sm:text-xs"
         >
           + Tambah produk
         </Link>
@@ -84,7 +80,7 @@ export default function CartPage() {
           </p>
           <Link
             to="/produk"
-            className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-[#14452B] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#113B24]"
+            className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-[#795548] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#5d4037]"
           >
             Lihat Produk
             <ArrowRight className="h-4 w-4" />
@@ -96,7 +92,7 @@ export default function CartPage() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gray-100 bg-white px-4 py-3 text-xs shadow-sm">
               <p className="font-semibold text-gray-700">
-                <span className="text-[#14452B]">{cartCount}</span> item · {items.length} produk
+                <span className="text-[#795548]">{cartCount}</span> item · {items.length} produk
               </p>
               <button
                 type="button"
@@ -118,8 +114,14 @@ export default function CartPage() {
                   className="rounded-2xl border border-gray-100 bg-white p-3 shadow-sm sm:p-4"
                 >
                   <div className="flex gap-3 sm:gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eef2eb] to-[#dce9df] text-center text-[9px] font-medium text-gray-500 sm:h-20 sm:w-20 sm:rounded-2xl sm:text-[10px]">
-                      {(item.imageLabel || item.name).slice(0, 18)}
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#eef2eb] sm:h-20 sm:w-20 sm:rounded-2xl">
+                      {item.image ? (
+                        <img src={item.image} alt="" className="h-full w-full object-cover" />
+                      ) : (
+                        <div className="flex h-full items-center justify-center p-1 text-center text-[9px] font-medium text-gray-500">
+                          {(item.imageLabel || item.name).slice(0, 18)}
+                        </div>
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
@@ -143,14 +145,14 @@ export default function CartPage() {
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-bold text-[#113B24] sm:text-base">
-                          {formatPrice(item.price)}
+                          {formatCurrency(item.price)}
                           <span className="ml-1 text-[10px] font-normal text-gray-400">{item.unit}</span>
                         </p>
                         <div className="flex items-center gap-0.5 rounded-xl border border-gray-200 bg-[#F7F9F6] p-0.5">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#14452B] hover:bg-white"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#795548] hover:bg-white"
                             aria-label="Kurangi"
                           >
                             <Minus className="h-3.5 w-3.5" />
@@ -161,7 +163,7 @@ export default function CartPage() {
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#14452B] hover:bg-white"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#795548] hover:bg-white"
                             aria-label="Tambah"
                           >
                             <Plus className="h-3.5 w-3.5" />
@@ -169,7 +171,7 @@ export default function CartPage() {
                         </div>
                       </div>
                       <p className="mt-1.5 text-right text-[11px] text-gray-500">
-                        Subtotal {formatPrice(item.price * item.quantity)}
+                        Subtotal {formatCurrency(item.price * item.quantity)}
                       </p>
                     </div>
                   </div>
@@ -205,38 +207,38 @@ export default function CartPage() {
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between text-gray-600">
                   <dt>Total Harga ({cartCount} item)</dt>
-                  <dd className="font-semibold text-gray-900">{formatPrice(cartTotal)}</dd>
+                  <dd className="font-semibold text-gray-900">{formatCurrency(cartTotal)}</dd>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <dt className="flex items-center gap-1">
                     <Truck className="h-3.5 w-3.5" /> Ongkir (estimasi)
                   </dt>
-                  <dd className="font-semibold text-gray-900">{formatPrice(shippingEstimate)}</dd>
+                  <dd className="font-semibold text-gray-900">{formatCurrency(shippingEstimate)}</dd>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-600">
                     <dt>Diskon</dt>
-                    <dd className="font-semibold">−{formatPrice(discount)}</dd>
+                    <dd className="font-semibold">−{formatCurrency(discount)}</dd>
                   </div>
                 )}
                 <div className="border-t border-gray-100 pt-3">
                   <div className="flex justify-between">
                     <dt className="font-bold text-gray-900">Total Pembayaran</dt>
-                    <dd className="text-lg font-bold text-[#113B24]">{formatPrice(grandTotal)}</dd>
+                    <dd className="text-lg font-bold text-[#113B24]">{formatCurrency(grandTotal)}</dd>
                   </div>
                 </div>
               </dl>
 
               <Link
                 to="/checkout"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#14452B] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#113B24]"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#795548] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#5d4037]"
               >
                 Lanjut ke Checkout
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/produk"
-                className="mt-2 block text-center text-xs font-semibold text-[#14452B] hover:underline"
+                className="mt-2 block text-center text-xs font-semibold text-[#795548] hover:underline"
               >
                 Belanja produk lain
               </Link>

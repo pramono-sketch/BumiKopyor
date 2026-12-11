@@ -2,28 +2,13 @@ import { createContext, useContext, useMemo, useState, useCallback } from 'react
 
 const AuthContext = createContext(null)
 
-const DEMO_USERS = {
-  user: {
-    id: 'u1',
-    name: 'Pengunjung',
-    email: 'user@bumikopyor.id',
-    role: 'user',
-  },
-  admin: {
-    id: 'a1',
-    name: 'Admin BumiKopyor',
-    email: 'admin@bumikopyor.id',
-    role: 'admin',
-  },
-}
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
 
-  const login = useCallback((role = 'user') => {
-    setUser(DEMO_USERS[role] || DEMO_USERS.user)
-  }, [])
-
+  // BACKEND TODO:
+  // Implement server-side session invalidation during logout.
+  // Implement secure logout and session invalidation.
+  // Revoke the server session/refresh token and expire its secure cookie before clearing local authentication state.
   const logout = useCallback(() => {
     setUser(null)
   }, [])
@@ -34,15 +19,15 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       isAdmin: user?.role === 'admin',
       isUser: user?.role === 'user',
-      login,
       logout,
     }),
-    [user, login, logout],
+    [user, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext)
   if (!ctx) throw new Error('useAuth harus dipakai di dalam AuthProvider')

@@ -1,33 +1,8 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { BookOpen, Clock, ChevronRight } from 'lucide-react'
 import WordReveal from '../components/WordReveal'
-
-const articles = [
-  {
-    title: 'Cara Membedakan Kopyor Asli vs Biasa',
-    tag: 'Dasar',
-    read: '5 menit',
-    excerpt: 'Tanda fisik, suara, dan tekstur daging yang membedakan kelapa kopyor premium.',
-  },
-  {
-    title: 'Rantai Dingin: Menjaga Kesegaran sampai Pembeli',
-    tag: 'Logistik',
-    read: '7 menit',
-    excerpt: 'Praktik penanganan pasca panen agar kopyor tetap premium saat sampai di meja.',
-  },
-  {
-    title: 'Budidaya Kopyor: Varietas & Perawatan',
-    tag: 'Budidaya',
-    read: '10 menit',
-    excerpt: 'Pengenalan varietas lokal Pati dan tips merawat pohon agar panen stabil.',
-  },
-  {
-    title: 'Peluang Usaha Olahan Kopyor untuk UMKM',
-    tag: 'Bisnis',
-    read: '8 menit',
-    excerpt: 'Ide produk, margin, dan tips memulai usaha es kopyor atau VCO skala kecil.',
-  },
-]
+import { educationArticles } from '../data/educationArticles'
 
 export default function EdukasiPage() {
   return (
@@ -45,31 +20,32 @@ export default function EdukasiPage() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        {articles.map((a, i) => (
-          <motion.article
-            key={a.title}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.07 }}
-            whileHover={{ y: -4 }}
-            className="group flex cursor-pointer flex-col rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition hover:border-[#14452B]/15 hover:shadow-md"
-          >
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-500">
-              <span className="rounded-full bg-[#EBF3EE] px-2.5 py-1 text-[#14452B]">{a.tag}</span>
-              <span className="flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {a.read}
+        {educationArticles.map((a, i) => (
+          <Link key={a.id} to={`/edukasi/${a.id}`}>
+            <motion.article
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.07 }}
+              whileHover={{ y: -4 }}
+              className="group flex h-full cursor-pointer flex-col rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition hover:border-[#14452B]/15 hover:shadow-md"
+            >
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-500">
+                <span className="rounded-full bg-[#EBF3EE] px-2.5 py-1 text-[#14452B]">{a.tag}</span>
+                <span className="flex items-center gap-1">
+                  <Clock className="h-3 w-3" />
+                  {a.read}
+                </span>
+              </div>
+              <h3 className="mt-3 text-base font-bold leading-snug text-gray-900 group-hover:text-[#14452B]">
+                {a.title}
+              </h3>
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-500">{a.excerpt}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#14452B]">
+                Baca selengkapnya <ChevronRight className="h-3.5 w-3.5" />
               </span>
-            </div>
-            <h3 className="mt-3 text-base font-bold leading-snug text-gray-900 group-hover:text-[#14452B]">
-              {a.title}
-            </h3>
-            <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-500">{a.excerpt}</p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#14452B]">
-              Baca selengkapnya <ChevronRight className="h-3.5 w-3.5" />
-            </span>
-          </motion.article>
+            </motion.article>
+          </Link>
         ))}
       </div>
 

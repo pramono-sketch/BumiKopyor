@@ -1,17 +1,20 @@
-// frontend/src/components/ProductCard.jsx
+import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Heart, Star, ShoppingCart, MapPin } from 'lucide-react'
+import { Star, ShoppingCart, MapPin } from 'lucide-react'
+import formatCurrency from '../utils/formatCurrency'
 
 const badgeStyles = {
   green: 'bg-[#EBF3EE] text-[#14452B]',
   cyan: 'bg-cyan-50 text-cyan-800',
   amber: 'bg-amber-50 text-amber-800',
   teal: 'bg-teal-50 text-teal-800',
+  orange: 'bg-orange-50 text-orange-800',
   white: 'bg-white/90 text-gray-700 border border-gray-200',
 }
 
 export default function ProductCard({ product, index = 0, onAddToCart }) {
   const {
+    id,
     name,
     description,
     price,
@@ -25,14 +28,8 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
     location,
     stockStatus,
     imageLabel,
+    image,
   } = product
-
-  const formatPrice = (n) =>
-    new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      maximumFractionDigits: 0,
-    }).format(n)
 
   return (
     <motion.article
@@ -44,10 +41,23 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-[0_4px_24px_rgba(17,59,36,0.04)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#eef2eb] to-[#dce9df]">
-        <div className="flex h-full w-full items-center justify-center p-6 text-center text-sm font-medium text-gray-500">
-          {imageLabel || name}
-        </div>
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <Link to={`/produk/${id}`} className="absolute inset-0 overflow-hidden">
+          {image ? (
+            <img
+              src={image}
+              alt={name}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              onError={(event) => {
+                event.currentTarget.style.display = 'none'
+                event.currentTarget.nextElementSibling?.classList.remove('hidden')
+              }}
+            />
+          ) : null}
+          <div className={`flex h-full w-full items-center justify-center p-6 text-center text-sm font-medium text-gray-500 ${image ? 'hidden' : ''}`}>
+            {imageLabel || name}
+          </div>
+        </Link>
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {badges.map((b) => (
             <span
               key={b.label}
@@ -57,15 +67,8 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
             </span>
           ))}
         </div>
-        <button
-          type="button"
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-400 opacity-0 shadow-sm transition group-hover:opacity-100 hover:text-red-500"
-          aria-label="Wishlist"
-        >
-          <Heart className="h-4 w-4" />
-        </button>
         {stockStatus === 'preorder' && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-[#113B24]/90 px-2.5 py-1 text-[10px] font-bold text-white">
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#113B24]/90 px-2.5 py-1 text-[10px] font-bold text-white">
             Pre-Order
           </span>
         )}
@@ -78,7 +81,9 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
           <span>({reviews})</span>
         </div>
 
-        <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#111827]">{name}</h3>
+        <Link to={`/produk/${id}`}>
+          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#111827] hover:text-[#14452B]">{name}</h3>
+        </Link>
         <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-500">{description}</p>
 
         <div className="mt-3 flex items-center gap-1 text-[11px] text-gray-500">
@@ -90,7 +95,7 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <div>
-            <p className="text-lg font-bold tracking-tight text-[#113B24]">{formatPrice(price)}</p>
+            <p className="text-lg font-bold tracking-tight text-[#113B24]">{formatCurrency(price)}</p>
             <p className="text-[11px] text-gray-500">
               {priceLabel || unitDetail} {unit}
             </p>
@@ -99,7 +104,7 @@ export default function ProductCard({ product, index = 0, onAddToCart }) {
             type="button"
             whileTap={{ scale: 0.92 }}
             onClick={() => onAddToCart?.(product)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#14452B] text-white shadow-md transition hover:bg-[#113B24]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#65a30d] text-white shadow-md transition hover:bg-[#4d7c0f]"
             aria-label={`Tambah ${name} ke keranjang`}
           >
             <ShoppingCart className="h-4.5 w-4.5" />
